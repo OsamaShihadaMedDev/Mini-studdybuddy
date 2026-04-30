@@ -24,11 +24,9 @@ Built as my first React project while transitioning from medicine to building AI
 ```bash
 npm install
 npm run dev
-You'll need a Gemini API key. Create a `.env` file in the project root:
-
-## About me
-Final-year medical student in Gaza, learning to build software at the intersection of medicine and AI. This is project #1 of an ongoing series.
-
 ```
+You'll need a Gemini API key. Create a `.env` file in the project root:
+## About me
 
+Final-year medical student in Gaza, learning to build software at the intersection of medicine and AI. This is project #1 of an ongoing series.
 You'll need a Gemini API key. Create a `.env` file in the project root:
