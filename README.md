@@ -1,16 +1,34 @@
-# React + Vite
+# Mini StudyBuddy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered study assistant for medical students. Type any medical topic, get high-yield study material structured for exam prep — with adjustable difficulty levels, a saved history, and dark/light themes.
 
-Currently, two official plugins are available:
+Built as my first React project while transitioning from medicine to building AI tools.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Generates concise, exam-focused notes on any medical topic via the Gemini API
+- Adjustable difficulty (Basic / Advanced) so the response matches your study level
+- Output structured into Summary, Key Points, and Memory Hook sections
+- Saves history locally so you can revisit previous topics
+- Light and dark themes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React + Vite
+- Gemini API for content generation
+- LocalStorage for persistence
+- Vanilla CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running locally
+
+```bash
+npm install
+npm run dev
+You'll need a Gemini API key. Create a `.env` file in the project root:
+
+## About me
+Final-year medical student in Gaza, learning to build software at the intersection of medicine and AI. This is project #1 of an ongoing series.
+
+```
+
+You'll need a Gemini API key. Create a `.env` file in the project root:
