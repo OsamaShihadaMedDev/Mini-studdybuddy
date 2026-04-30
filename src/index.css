@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:            #F0F4F8;
+  --surface:       #FFFFFF;
+  --surface-2:     #F8FAFC;
+  --border:        #E2E8F0;
+  --text-1:        #0F172A;
+  --text-2:        #475569;
+  --text-3:        #94A3B8;
+  --accent:        #0EA5E9;
+  --accent-hover:  #0284C7;
+  --accent-subtle: #E0F2FE;
+  --accent-text:   #0369A1;
+  --shadow-sm:     0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md:     0 4px 20px rgba(15,23,42,0.08), 0 2px 6px rgba(15,23,42,0.04);
+  --radius:        14px;
+  --radius-sm:     9px;
+  --radius-xs:     6px;
+
+  /* glass surfaces */
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --header-glass:  rgba(248, 250, 252, 0.88);
+
+  /* blob colors – light mode */
+  --blob-1: rgba(96,  165, 250, 0.65);
+  --blob-2: rgba(167, 139, 250, 0.55);
+  --blob-3: rgba(34,  211, 238, 0.50);
+  --blob-4: rgba(129, 140, 248, 0.50);
+  --blob-5: rgba(56,  189, 248, 0.45);
+  --blob-6: rgba(125, 211, 252, 0.50);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] {
+  --bg:            #080D18;
+  --surface:       #0F172A;
+  --surface-2:     #1E293B;
+  --border:        #1E293B;
+  --text-1:        #F1F5F9;
+  --text-2:        #94A3B8;
+  --text-3:        #475569;
+  --accent:        #38BDF8;
+  --accent-hover:  #0EA5E9;
+  --accent-subtle: #0C1F35;
+  --accent-text:   #7DD3FC;
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 20px rgba(0,0,0,0.5);
+
+  /* glass surfaces – dark */
+  --surface-glass: rgba(15,  23,  42,  0.75);
+  --header-glass:  rgba(8,   13,  24,  0.88);
+
+  /* blob colors – dark mode */
+  --blob-1: rgba(14,  165, 233, 0.60);
+  --blob-2: rgba(99,  102, 241, 0.55);
+  --blob-3: rgba(6,   182, 212, 0.55);
+  --blob-4: rgba(124, 58,  237, 0.50);
+  --blob-5: rgba(29,  78,  216, 0.55);
+  --blob-6: rgba(14,  116, 144, 0.50);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* html holds the base background so the fixed blobs (z-index:-1) render above it */
+html {
+  background: var(--bg);
+  transition: background 0.4s ease;
+}
+
+body {
+  color: var(--text-1);
+  min-height: 100vh;
+  transition: color 0.25s ease;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Animated fluid background ── */
+.bg-fluid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  transition: background-color 0.6s ease;
+}
+
+.blob-1 {
+  width: 700px; height: 700px;
+  background: var(--blob-1);
+  top: -20%; left: -15%;
+  animation: blobMove1 10s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 600px; height: 600px;
+  background: var(--blob-2);
+  top: -10%; right: -15%;
+  animation: blobMove2 8.5s ease-in-out infinite alternate;
+  animation-delay: -2.5s;
+}
+
+.blob-3 {
+  width: 520px; height: 520px;
+  background: var(--blob-3);
+  bottom: -15%; left: 10%;
+  animation: blobMove3 11s ease-in-out infinite alternate;
+  animation-delay: -4s;
+}
+
+.blob-4 {
+  width: 660px; height: 660px;
+  background: var(--blob-4);
+  bottom: -20%; right: -10%;
+  animation: blobMove4 7.5s ease-in-out infinite alternate;
+  animation-delay: -1.5s;
+}
+
+.blob-5 {
+  width: 420px; height: 420px;
+  background: var(--blob-5);
+  top: 35%; left: 30%;
+  animation: blobMove5 12.5s ease-in-out infinite alternate;
+  animation-delay: -6s;
+}
+
+.blob-6 {
+  width: 360px; height: 360px;
+  background: var(--blob-6);
+  top: 55%; right: 22%;
+  animation: blobMove6 9.5s ease-in-out infinite alternate;
+  animation-delay: -3.5s;
+}
+
+@keyframes blobMove1 {
+  0%   { transform: translate(0,     0)    scale(1);    }
+  30%  { transform: translate(200px, 140px) scale(1.12); }
+  60%  { transform: translate(100px, 240px) scale(0.92); }
+  100% { transform: translate(280px,  80px) scale(1.08); }
+}
+
+@keyframes blobMove2 {
+  0%   { transform: translate(0,      0)    scale(1);   }
+  40%  { transform: translate(-220px, 160px) scale(1.1); }
+  100% { transform: translate(-120px, 290px) scale(0.9); }
+}
+
+@keyframes blobMove3 {
+  0%   { transform: translate(0,     0)     scale(1);    }
+  35%  { transform: translate(160px, -140px) scale(1.15); }
+  70%  { transform: translate(270px,  -80px) scale(0.88); }
+  100% { transform: translate(110px, -220px) scale(1.05); }
+}
+
+@keyframes blobMove4 {
+  0%   { transform: translate(0,      0)     scale(1);    }
+  45%  { transform: translate(-200px, -150px) scale(1.1);  }
+  100% { transform: translate(-290px,  -70px) scale(0.95); }
+}
+
+@keyframes blobMove5 {
+  0%   { transform: translate(0,      0)     scale(1);    }
+  25%  { transform: translate(130px,  -90px)  scale(1.18); }
+  50%  { transform: translate(-70px, -160px)  scale(0.85); }
+  75%  { transform: translate(-150px,  70px)  scale(1.12); }
+  100% { transform: translate( 90px,  130px)  scale(0.92); }
+}
+
+@keyframes blobMove6 {
+  0%   { transform: translate(0,      0)     scale(1);    }
+  40%  { transform: translate(-110px, -130px) scale(1.22); }
+  100% { transform: translate( 160px,  -90px) scale(0.82); }
+}
