@@ -1,13 +1,23 @@
+import { useState } from 'react'
+
 function OutputBox({ output, onCopy }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    onCopy()
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
+
   return (
-    <div style={{ marginTop: '1.5rem', padding: '1rem', background: '#222', whiteSpace: 'pre-wrap', position: 'relative' }}>
-      <button 
-        onClick={onCopy}
-        style={{ position: 'absolute', top: '0.5rem', right: '0.5rem' }}
-      >
-        Copy
-      </button>
-      {output}
+    <div className="panel output-panel">
+      <div className="output-header">
+        <span className="panel-label">Output</span>
+        <button className={`copy-btn${copied ? ' copied' : ''}`} onClick={handleCopy}>
+          {copied ? '✓ Copied' : 'Copy'}
+        </button>
+      </div>
+      <pre className="output-body">{output}</pre>
     </div>
   )
 }
